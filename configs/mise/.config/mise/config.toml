@@ -2,19 +2,19 @@
 # Project mise.toml files can override these global defaults.
 
 [tools]
-node = "26.13.0"
+node = "26.13.1"
 java = "27.0.1"
 python = "3.15.2"
-go = "1.27.3"
-rust = { version = "1.99.1", profile = "minimal", components = ["rustfmt", "rust-src", "rust-analyzer"] }
+go = "1.27.4"
+rust = { version = "1.100.1", profile = "minimal", components = ["rustfmt", "rust-src", "rust-analyzer"] }
 zig = "0.17.1"
-dart = { version = "3.13.7", checksum_url = "https://storage.googleapis.com/dart-archive/channels/stable/release/{{ version }}/sdk/dartsdk-{{ os() }}-{{ arch() }}-release.zip.sha256sum", url = "https://storage.googleapis.com/dart-archive/channels/stable/release/{{ version }}/sdk/dartsdk-{{ os() }}-{{ arch() }}-release.zip", version_date_expr = 'map(flatten(map(bodies, { fromJSON(#).items })), { [split(#.name, "/")[3], #.timeCreated] })', version_date_next_expr = 'fromJSON(body).nextPageToken != nil ? split(url, "&pageToken=")[0] + "&pageToken=" + fromJSON(body).nextPageToken : nil', version_date_url = "https://storage.googleapis.com/storage/v1/b/dart-archive/o?prefix=channels/stable/release/&matchGlob=**/VERSION&fields=items(name,timeCreated),nextPageToken", version_expr = 'fromJSON(body).prefixes | filter({ # matches "^channels/stable/release/(\\d+\\.\\d+\\.\\d+)/$" }) | map({split(#, "/")[3]}) | sortVersions()', version_list_url = "https://storage.googleapis.com/storage/v1/b/dart-archive/o?prefix=channels/stable/release/&delimiter=/" } # Includes the Dart language server.
+dart = { version = "3.14.1", checksum_url = "https://storage.googleapis.com/dart-archive/channels/stable/release/{{ version }}/sdk/dartsdk-{{ os() }}-{{ arch() }}-release.zip.sha256sum", url = "https://storage.googleapis.com/dart-archive/channels/stable/release/{{ version }}/sdk/dartsdk-{{ os() }}-{{ arch() }}-release.zip", version_date_expr = 'map(flatten(map(bodies, { fromJSON(#).items })), { [split(#.name, "/")[3], #.timeCreated] })', version_date_next_expr = 'fromJSON(body).nextPageToken != nil ? split(url, "&pageToken=")[0] + "&pageToken=" + fromJSON(body).nextPageToken : nil', version_date_url = "https://storage.googleapis.com/storage/v1/b/dart-archive/o?prefix=channels/stable/release/&matchGlob=**/VERSION&fields=items(name,timeCreated),nextPageToken", version_expr = 'fromJSON(body).prefixes | filter({ # matches "^channels/stable/release/(\\d+\\.\\d+\\.\\d+)/$" }) | map({split(#, "/")[3]}) | sortVersions()', version_list_url = "https://storage.googleapis.com/storage/v1/b/dart-archive/o?prefix=channels/stable/release/&delimiter=/" } # Includes the Dart language server.
 "aqua:tree-sitter/tree-sitter" = "0.27.2"
 
 # Pi coding agent and its local MCP server executables.
-pi = "1.5.1"
-"npm:context-mode" = "2.1.7"
-"npm:chrome-devtools-mcp" = "1.12.0"
+pi = "1.7.0"
+"npm:context-mode" = "2.2.4"
+"npm:chrome-devtools-mcp" = "1.14.0"
 
 # Predictive Zsh suggestions; shell integration is loaded through Zinit.
 "github:Giammarco-Ferranti/deja" = "0.4.2"
@@ -23,19 +23,19 @@ pi = "1.5.1"
 "github:clangd/clangd" = { version = "23.1.0", asset_pattern = "clangd-linux-*.zip", strip_components = 1, bin_path = "bin" }
 "go:golang.org/x/tools/gopls" = "0.24.0"
 "npm:typescript" = "7.0.2"
-"npm:typescript-language-server" = "6.0.3"
+"npm:typescript-language-server" = "6.1.0"
 zls = "0.17.0"
 lua-language-server = "3.19.2"
 
 # Formatters and linters (rustfmt comes from the Rust toolchain).
 stylua = "2.6.0"
 gofumpt = "0.12.0"
-"go:golang.org/x/tools/cmd/goimports" = "0.52.0"
+"go:golang.org/x/tools/cmd/goimports" = "0.53.0"
 shfmt = "3.14.1"
 black = "26.10.1"
 "npm:@fsouza/prettierd" = "0.29.0"
-"npm:markdownlint-cli" = "0.50.0"
-ruff = "0.17.4"
+"npm:markdownlint-cli" = "0.50.1"
+ruff = "0.17.6"
 shellcheck = "0.11.0"
-gh = "2.103.3"
+gh = "2.106.0"
 # Luacheck is supplied by the native package list; mise has no LuaRocks backend.

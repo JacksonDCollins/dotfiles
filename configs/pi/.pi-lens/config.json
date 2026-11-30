@@ -4,5 +4,10 @@
 	},
 	"lsp":{
 		"enabled": false
+	},
+	"tools": {
+		"lsp_navigation": {
+			"enabled": false
+		}
 	}
 }
