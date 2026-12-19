@@ -2,7 +2,7 @@
 # Project mise.toml files can override these global defaults.
 
 [tools]
-node = "26.15.0"
+node = "26.15.1"
 java = "27.0.1"
 python = "3.15.3"
 go = "1.27.5"
@@ -13,8 +13,8 @@ dart = { version = "3.14.4", checksum_url = "https://storage.googleapis.com/dart
 
 # Pi coding agent and its local MCP server executables.
 pi = "1.10.0"
-"npm:context-mode" = "2.2.20"
-"npm:chrome-devtools-mcp" = "1.16.0"
+"npm:context-mode" = "2.2.21"
+"npm:chrome-devtools-mcp" = "1.17.0"
 
 # Predictive Zsh suggestions; shell integration is loaded through Zinit.
 "github:Giammarco-Ferranti/deja" = "0.4.2"
@@ -22,7 +22,7 @@ pi = "1.10.0"
 # Language servers
 "github:clangd/clangd" = { version = "23.1.0", asset_pattern = "clangd-linux-*.zip", strip_components = 1, bin_path = "bin" }
 "go:golang.org/x/tools/gopls" = "0.25.0"
-"npm:typescript" = "7.0.2"
+"npm:typescript" = "7.1.2"
 "npm:typescript-language-server" = "6.1.0"
 zls = "0.17.1"
 lua-language-server = "3.19.4"
@@ -35,7 +35,7 @@ shfmt = "3.15.0"
 black = "26.12.0"
 "npm:@fsouza/prettierd" = "0.29.0"
 "npm:markdownlint-cli" = "0.50.1"
-ruff = "0.17.7"
+ruff = "0.17.8"
 shellcheck = "0.12.0"
-gh = "2.107.0"
+gh = "2.108.0"
 # Luacheck is supplied by the native package list; mise has no LuaRocks backend.
