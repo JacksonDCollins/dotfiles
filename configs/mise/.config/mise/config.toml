@@ -13,7 +13,7 @@ dart = { version = "3.14.4", checksum_url = "https://storage.googleapis.com/dart
 
 # Pi coding agent and its local MCP server executables.
 pi = "1.10.0"
-"npm:context-mode" = "2.2.21"
+"npm:context-mode" = "2.2.22"
 "npm:chrome-devtools-mcp" = "1.17.0"
 
 # Predictive Zsh suggestions; shell integration is loaded through Zinit.
