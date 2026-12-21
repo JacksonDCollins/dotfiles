@@ -54,7 +54,7 @@ bindkey '^[[1;3C' forward-word
 
 autoload -Uz edit-command-line
 zle -N edit-command-line
-zstyle ':zle:edit-command-line' editor vis #nvim
+zstyle ':zle:edit-command-line' editor nvim
 bindkey -r '^X' # Remove Deja's old single-key toggle when reloading.
 bindkey '^X^E' edit-command-line
 
