@@ -48,7 +48,7 @@ fi
 
 if (( udev_changed )); then
     sudo udevadm control --reload-rules
-    sudo udevadm trigger --subsystem-match=pci
+    sudo udevadm trigger --subsystem-match=pci --subsystem-match=power_supply
 fi
 
 if [[ -f "$sysdir/services.txt" ]]; then

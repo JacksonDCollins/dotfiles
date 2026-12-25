@@ -17,6 +17,7 @@ apply() {
         hyprctl eval '
             hl.monitor({ output = "eDP-1", mode = "1920x1080@60", position = "auto", scale = 1 })
             hl.config({
+                animations = { enabled = false },
                 decoration = { blur = { enabled = false }, shadow = { enabled = false } },
                 render = { direct_scanout = 1 },
             })
@@ -25,6 +26,7 @@ apply() {
         hyprctl eval '
             hl.monitor({ output = "eDP-1", mode = "3840x2160@60", position = "auto", scale = 2 })
             hl.config({
+                animations = { enabled = true },
                 decoration = { blur = { enabled = true }, shadow = { enabled = true } },
                 render = { direct_scanout = 0 },
             })
