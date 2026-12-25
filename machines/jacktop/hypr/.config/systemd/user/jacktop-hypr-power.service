@@ -1,0 +1,16 @@
+[Unit]
+Description=Switch Hyprland display and effects on AC/battery changes
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+ConditionPathExists=/sys/class/power_supply/ACAD/online
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/jacktop-hypr-power --watch
+Restart=on-failure
+RestartSec=2
+Slice=session.slice
+
+[Install]
+WantedBy=graphical-session.target

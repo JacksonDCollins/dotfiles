@@ -1,0 +1,5 @@
+tlp.service
+thermald.service
+nvidia-suspend.service
+nvidia-hibernate.service
+nvidia-resume.service

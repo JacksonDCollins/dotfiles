@@ -1,0 +1,11 @@
+# Prefer Intel iGPU for Hyprland and VA-API video decode to avoid waking the RTX 4060.
+# Aquamarine splits AQ_DRM_DEVICES on ':', so resolve by-path symlinks (which contain ':') to /dev/dri/cardN.
+_igpu=$(readlink -f /dev/dri/by-path/pci-0000:00:02.0-card 2>/dev/null || true)
+_dgpu=$(readlink -f /dev/dri/by-path/pci-0000:01:00.0-card 2>/dev/null || true)
+if [ -c "$_igpu" ] && [ -c "$_dgpu" ]; then
+    export AQ_DRM_DEVICES="$_igpu:$_dgpu"
+elif [ -c "$_igpu" ]; then
+    export AQ_DRM_DEVICES="$_igpu"
+fi
+unset _igpu _dgpu
+export LIBVA_DRIVER_NAME="iHD"

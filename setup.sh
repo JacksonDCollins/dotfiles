@@ -10,6 +10,9 @@ profile=${1:-default}
 }
 command -v pacman >/dev/null || { echo 'Automatic dependencies require Arch/CachyOS. On other systems install equivalents, then run install.sh.' >&2; exit 1; }
 mapfile -t packages < "$repo/packages-arch.txt"
+if [[ -f "$repo/system/$profile/packages-arch.txt" ]]; then
+    mapfile -t -O "${#packages[@]}" packages < "$repo/system/$profile/packages-arch.txt"
+fi
 (( ${#packages[@]} )) || { echo 'Empty dependency list.' >&2; exit 1; }
 for package in "${packages[@]}"; do
     [[ "$package" =~ ^[a-z0-9][a-z0-9@._+-]*$ ]] || { echo 'Invalid dependency package name.' >&2; exit 1; }

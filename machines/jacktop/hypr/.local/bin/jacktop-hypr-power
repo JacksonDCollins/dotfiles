@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Switch Hyprland display and compositor settings when AC power changes.
+set -euo pipefail
+
+AC_PATH="/sys/class/power_supply/ACAD/online"
+[[ -r "$AC_PATH" ]] || exit 0
+
+read_ac() {
+    local state
+    read -r state <"$AC_PATH" 2>/dev/null || return 1
+    printf '%s' "$state"
+}
+
+apply() {
+    local state=$1
+    if [[ "$state" == "0" ]]; then
+        hyprctl eval '
+            hl.monitor({ output = "eDP-1", mode = "1920x1080@60", position = "auto", scale = 1 })
+            hl.config({
+                decoration = { blur = { enabled = false }, shadow = { enabled = false } },
+                render = { direct_scanout = 1 },
+            })
+        ' >/dev/null
+    else
+        hyprctl eval '
+            hl.monitor({ output = "eDP-1", mode = "3840x2160@60", position = "auto", scale = 2 })
+            hl.config({
+                decoration = { blur = { enabled = true }, shadow = { enabled = true } },
+                render = { direct_scanout = 0 },
+            })
+        ' >/dev/null
+    fi
+}
+
+last=$(read_ac) || exit 0
+apply "$last"
+
+[[ "${1-}" == "--watch" ]] || exit 0
+
+# React to kernel power_supply uevents without polling.
+while IFS= read -r _; do
+    current=$(read_ac) || continue
+    if [[ "$current" != "$last" ]]; then
+        apply "$current"
+        last="$current"
+    fi
+done < <(udevadm monitor --udev --subsystem-match=power_supply)
