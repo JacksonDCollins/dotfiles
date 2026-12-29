@@ -1,8 +1,6 @@
 {
   "theme": "hyprcachy",
-  "themes": [
-    "~/.config/theme/generated/pi.generated.json"
-  ],
+  "themes": ["~/.config/theme/generated/pi.generated.json"],
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-5.5",
   "tuiMode": "fullscreen",
@@ -19,9 +17,7 @@
     "git:github.com/joelhooks/pi-fable",
     {
       "source": "npm:pi-lens",
-      "extensions": [
-        "-dist/index.js"
-      ],
+      "extensions": ["-dist/index.js"],
       "skills": [
         "-skills/pi-lens-ast-grep/SKILL.md",
         "-skills/pi-lens-lsp-navigation/SKILL.md",
@@ -30,7 +26,7 @@
       ]
     },
     "npm:pi-antigravity-acp-provider",
-    "git:github.com/redrossa/pi-sub-anthropic@feat/sync-pi-1.11-models"
+    "git:github.com/spksoft/pi-sub-anthropic"
   ],
   "hideThinkingBlock": true,
   "lastChangelogVersion": "1.11.0",
