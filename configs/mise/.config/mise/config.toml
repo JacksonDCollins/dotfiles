@@ -38,4 +38,7 @@ black = "26.12.0"
 ruff = "0.17.8"
 shellcheck = "0.12.0"
 gh = "2.108.0"
+gcloud = "latest"
+neonctl = "latest"
+"npm:cf" = "latest"
 # Luacheck is supplied by the native package list; mise has no LuaRocks backend.
