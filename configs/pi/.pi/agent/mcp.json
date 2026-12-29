@@ -12,6 +12,17 @@
       "headers": {
         "x-api-key": "!cat /home/jackson/.pi/agent/composio-api-key"
       }
+    },
+    "rea": {
+      "type": "stdio",
+      "command": "/home/jackson/.local/share/mise/installs/node/26.15.1/bin/node",
+      "args": [
+        "/home/jackson/.local/share/mise/installs/node/26.15.1/bin/rea",
+        "mcp"
+      ],
+      "env": {
+        "JAVA_HOME": "/home/jackson/.local/share/mise/installs/java/27.0.1.1+4"
+      }
     }
   }
 }
