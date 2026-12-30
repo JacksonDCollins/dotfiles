@@ -2,7 +2,11 @@
   "mcpServers": {
     "context-mode": {
       "command": "context-mode",
-      "args": ["server", "--agent", "pi"]
+      "args": [
+        "server",
+        "--agent",
+        "pi"
+      ]
     },
     "chrome-devtools": {
       "command": "chrome-devtools-mcp"
@@ -22,7 +26,8 @@
       ],
       "env": {
         "JAVA_HOME": "/home/jackson/.local/share/mise/installs/java/27.0.1.1+4"
-      }
+      },
+      "enabled": false
     }
   }
 }
