@@ -29,7 +29,7 @@
         "-skills/pi-lens-write-tree-sitter-rule/SKILL.md"
       ]
     },
-    "npm:pi-antigravity-acp-provider",
+    "git:github.com/JacksonDCollins/pi-antigravity-acp-provider@saved-logins",
     "git:github.com/spksoft/pi-sub-anthropic"
   ],
   "hideThinkingBlock": true,
